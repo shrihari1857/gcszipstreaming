@@ -1,0 +1,66 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "GcsZipStreamingPoc",
+    "version": "1.0"
+  },
+  "paths": {
+    "/zip-of-zips": {
+      "post": {
+        "tags": [
+          "GcsZipStreamingPoc"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZipOfZipsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ZipOfZipsRequest": {
+        "required": [
+          "destinationBucket",
+          "destinationObjectName",
+          "sourceBucket",
+          "sourceObjectNames"
+        ],
+        "type": "object",
+        "properties": {
+          "sourceBucket": {
+            "type": "string",
+            "nullable": true
+          },
+          "destinationBucket": {
+            "type": "string",
+            "nullable": true
+          },
+          "destinationObjectName": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceObjectNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
